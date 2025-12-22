@@ -4,11 +4,11 @@ import CourseCard from "./CourseCard";
 import HighlightText from "./HighlightText";
 
 const tabsName = [
-  "Free",
-  "New to coding",
-  "Most popular",
-  "Skills paths",
-  "Career paths",
+  "Miễn phí",
+  "Mới bắt đầu lập trình",
+  "Phổ biến nhất",
+  "Đường dẫn kỹ năng",
+  "Đường dẫn nghề nghiệp",
 ];
 
 
@@ -31,8 +31,8 @@ const ExploreMore = () => {
       {/* Explore more section */}
       <div>
         <div className="text-3xl lg:text-4xl font-semibold text-center my-10">
-          Mở khóa
-          <HighlightText text={"Power of Code"} />
+          Mở khóa tiềm năng của bạn với
+          <HighlightText text={"kỹ năng lập trình"} />
           <p className="text-center text-richblack-300 text-base lg:text-lg font-semibold mt-1">
             Và học thêm những kỹ năng mới
           </p>

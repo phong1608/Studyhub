@@ -100,7 +100,7 @@ export default function CourseReviewModal({ setReviewModal }) {
               />
               {errors.courseExperience && (
                 <span className="ml-2 text-xs tracking-wide text-pink-200">
-                  Please Add Your Experience
+                  Vui lòng chia sẻ kinh nghiệm của bạn
                 </span>
               )}
             </div>

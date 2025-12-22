@@ -72,16 +72,16 @@ export default function CoursesTable({ courses, setCourses, loading, setLoading 
         <Thead>
           <Tr className="flex gap-x-10 rounded-t-3xl border-b border-b-richblack-800 px-6 py-2">
             <Th className="flex-1 text-left text-sm font-medium uppercase text-richblack-100">
-              Courses
+              Khóa học
             </Th>
             <Th className="text-left text-sm font-medium uppercase text-richblack-100">
-              Duration
+              Thời lượng
             </Th>
             <Th className="text-left text-sm font-medium uppercase text-richblack-100">
-              Price
+              Giá
             </Th>
             <Th className="text-left text-sm font-medium uppercase text-richblack-100">
-              Actions
+              Edit
             </Th>
           </Tr>
         </Thead>
@@ -99,7 +99,7 @@ export default function CoursesTable({ courses, setCourses, loading, setLoading 
           {!loading && courses?.length === 0 ? (
             <Tr>
               <Td className="py-10 text-center text-2xl font-medium text-richblack-100">
-                No courses found
+                Không có khóa học nào được tìm thấy.
               </Td>
             </Tr>
           )
@@ -130,12 +130,12 @@ export default function CoursesTable({ courses, setCourses, loading, setLoading 
 
                       {/* created At */}
                       <p className="text-[12px] text-richblack-100 mt-4">
-                        Created: {formatDate(course?.createdAt)}
+                        Tạo vào: {formatDate(course?.createdAt)}
                       </p>
 
                       {/* updated At */}
                       <p className="text-[12px] text-richblack-100 ">
-                        updated: {formatDate(course?.updatedAt)}
+                        Cập nhật vào: {formatDate(course?.updatedAt)}
                       </p>
 
                       {/* course status */}
@@ -149,7 +149,7 @@ export default function CoursesTable({ courses, setCourses, loading, setLoading 
                           <p className="flex h-3 w-3 items-center justify-center rounded-full bg-yellow-100 text-richblack-700">
                             <FaCheck size={8} />
                           </p>
-                          Published
+                          Đã xuất bản
                         </div>
                         )}
                     </div>
@@ -175,7 +175,7 @@ export default function CoursesTable({ courses, setCourses, loading, setLoading 
                       disabled={loading}
                       onClick={() => {
                         setConfirmationModal({
-                          text1: "Do you want to delete this course?",
+                          text1: "Bạn muốn xóa khóa học này không?",
                           text2:
                             "All the data related to this course will be deleted",
                           btn1Text: !loading ? "Delete" : "Loading...  ",

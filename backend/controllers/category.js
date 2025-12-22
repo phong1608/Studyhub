@@ -72,7 +72,7 @@ exports.getCategoryPageDetails = async (req, res) => {
         // console.log("PRINTING CATEGORY ID: ", categoryId);
 
         // Get courses for the specified category
-        const selectedCategory = await Category.findById(categoryId)
+        const selectedCategory = await Category.findOne({name:"Phát triển Web"})
             .populate({
                 path: "courses",
                 match: { status: "Published" },
@@ -128,7 +128,6 @@ exports.getCategoryPageDetails = async (req, res) => {
 
         const allCourses = allCategories.flatMap((category) => category.courses)
         const mostSellingCourses = allCourses
-            .sort((a, b) => b.sold - a.sold)
             .slice(0, 10)
 
         // console.log("mostSellingCourses COURSE", mostSellingCourses)
@@ -146,5 +145,64 @@ exports.getCategoryPageDetails = async (req, res) => {
             message: "Internal server error",
             error: error.message,
         })
+    }
+}
+
+
+// ================ Add Mock Category Data ================
+exports.addMockCategories = async (req, res) => {
+    try {
+        const mockCategories = [
+            {
+                name: "Phát triển Web",
+                description: "Học cách xây dựng các trang web hiện đại và đáp ứng với HTML, CSS, JavaScript và các framework phổ biến"
+            },
+            {
+                name: "Phát triển Ứng dụng Di động",
+                description: "Tạo các ứng dụng di động cho iOS và Android sử dụng React Native, Flutter hoặc Swift"
+            },
+            {
+                name: "Khoa học dữ liệu",
+                description: "Khám phá phân tích dữ liệu, học máy và AI với Python và các công cụ nâng cao"
+            },
+            {
+                name: "Thiết kế UI/UX ",
+                description: "Thiết kế giao diện người dùng đẹp và trực quan cho các ứng dụng web và di động"
+            },
+            {
+                name: "Điện toán đám mây",
+                description: "Tìm hiểu về AWS, Azure và Google Cloud để triển khai và quản lý các ứng dụng đám mây"
+            },
+            {
+                name: "DevOps & Quản lý Hạ tầng",
+                description: "Tìm hiểu về Docker, Kubernetes, CI/CD pipelines và quản lý hạ tầng"
+            }
+        ];
+
+        // Check if categories already exist
+        const existingCount = await Category.countDocuments();
+        if (existingCount > 0) {
+            return res.status(400).json({
+                success: false,
+                message: "Categories already exist in the database"
+            });
+        }
+
+        // Create mock categories
+        const createdCategories = await Category.insertMany(mockCategories);
+
+        res.status(201).json({
+            success: true,
+            message: `${createdCategories.length} mock categories added successfully`,
+            data: createdCategories
+        });
+    } catch (error) {
+        console.log('Error while adding mock categories');
+        console.log(error);
+        res.status(500).json({
+            success: false,
+            message: 'Error while adding mock categories',
+            error: error.message
+        });
     }
 }

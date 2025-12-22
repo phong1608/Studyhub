@@ -1,0 +1,43 @@
+version: "3.9"
+
+services:
+  # ========================
+  # Frontend (Vite + Nginx)
+  # ========================
+  frontend:
+    build:
+      context: ./frontend
+    image: studyhub-fe
+    container_name: studyhub-frontend
+    restart: always
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+
+  # ========================
+  # Backend (Node / Express)
+  # ========================
+  backend:
+    build:
+      context: ./backend
+    image: studyhub-be
+    container_name: studyhub-backend
+    restart: always
+    env_file:
+      - ./backend/.env
+    expose:
+      - "5000"
+
+  # ========================
+  # Database (MongoDB)
+  # ========================
+  mongo:
+    image: mongo:7
+    container_name: studyhub-mongo
+    restart: always
+    volumes:
+      - mongo_data:/data/db
+
+volumes:
+  mongo_data:

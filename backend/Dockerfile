@@ -14,7 +14,7 @@ RUN npm install
 COPY . .
 
 # 6. Expose the port your Express app listens on (default 3000)
-EXPOSE 3000
+EXPOSE 5000
 
 # 7. Set environment variable for production
 ENV NODE_ENV=production

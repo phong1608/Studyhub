@@ -104,7 +104,7 @@ export default function VideoDetailsSidebar({ setReviewModal }) {
                 </div>
                 <div className="flex items-center gap-3">
                   <span className="text-[12px] font-medium">
-                    Lession {section?.subSection.length}
+                    Bài học {section?.subSection.length}
                   </span>
                   <span
                     className={`${activeStatus === section?._id

@@ -5,44 +5,45 @@ import CTAButton from "../../../components/core/HomePage/Button";
 const LearningGridArray = [
   {
     order: -1,
-    heading: "World-Class Learning for",
-    highlightText: "Anyone, Anywhere",
+    heading: "Học tập đẳng cấp thế giới cho",
+    highlightText: "Mọi người, Mọi nơi",
     description:
-      "Studyhub partners with more than 275+ leading universities and companies to bring flexible, affordable, job-relevant online learning to individuals and organizations worldwide.",
-    BtnText: "Learn More",
+      "Studyhub hợp tác với hơn 275+ trường đại học và doanh nghiệp hàng đầu để mang đến trải nghiệm học tập trực tuyến linh hoạt, chi phí hợp lý và sát với nhu cầu công việc cho cá nhân và tổ chức trên toàn thế giới.",
+    BtnText: "Tìm hiểu thêm",
     BtnLink: "/",
   },
   {
     order: 1,
-    heading: "Curriculum Based on Industry Needs",
+    heading: "Chương trình học dựa trên nhu cầu doanh nghiệp",
     description:
-      "Save time and money! The Belajar curriculum is made to be easier to understand and in line with industry needs.",
+      "Tiết kiệm thời gian và chi phí! Chương trình học của Studyhub được thiết kế dễ hiểu và phù hợp với nhu cầu thực tế của ngành.",
   },
   {
     order: 2,
-    heading: "Our Learning Methods",
+    heading: "Phương pháp học tập của chúng tôi",
     description:
-      "Studyhub partners with more than 275+ leading universities and companies to bring",
+      "Studyhub hợp tác với hơn 275+ trường đại học và doanh nghiệp hàng đầu để mang đến các phương pháp học tập hiệu quả.",
   },
   {
     order: 3,
-    heading: "Certification",
+    heading: "Chứng chỉ",
     description:
-      "Studyhub partners with more than 275+ leading universities and companies to bring",
+      "Studyhub hợp tác với hơn 275+ trường đại học và doanh nghiệp hàng đầu để mang đến các chứng chỉ có giá trị.",
   },
   {
     order: 4,
-    heading: `Rating "Auto-grading"`,
+    heading: `Đánh giá "Chấm điểm tự động"`,
     description:
-      "Studyhub partners with more than 275+ leading universities and companies to bring",
+      "Studyhub hợp tác với hơn 275+ trường đại học và doanh nghiệp hàng đầu để mang đến hệ thống đánh giá tự động, minh bạch và chính xác.",
   },
   {
     order: 5,
-    heading: "Ready to Work",
+    heading: "Sẵn sàng đi làm",
     description:
-      "Studyhub partners with more than 275+ leading universities and companies to bring",
+      "Studyhub hợp tác với hơn 275+ trường đại học và doanh nghiệp hàng đầu để trang bị kỹ năng thực tế, giúp học viên sẵn sàng làm việc ngay sau khi hoàn thành khóa học.",
   },
 ];
+
 
 const LearningGrid = () => {
 

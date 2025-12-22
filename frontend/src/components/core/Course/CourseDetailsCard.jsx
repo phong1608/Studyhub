@@ -39,10 +39,10 @@ function CourseDetailsCard({ course, setConfirmationModal, handleBuyCourse }) {
       return
     }
     setConfirmationModal({
-      text1: "You are not logged in!",
-      text2: "Please login to add To Cart",
-      btn1Text: "Login",
-      btn2Text: "Cancel",
+      text1: "Bạn cần đăng nhập",
+      text2: "Đăng nhập để thêm khóa học vào giỏ hàng",
+      btn1Text: "Đăng nhập",
+      btn2Text: "Hủy",
       btn1Handler: () => navigate("/login"),
       btn2Handler: () => setConfirmationModal(null),
     })
@@ -64,7 +64,7 @@ function CourseDetailsCard({ course, setConfirmationModal, handleBuyCourse }) {
 
         <div className="px-4">
           <div className="space-x-3 pb-4 text-3xl font-semibold">
-            Rs. {CurrentPrice}
+             {CurrentPrice} VNĐ
           </div>
           <div className="flex flex-col gap-4">
             <button
@@ -76,18 +76,18 @@ function CourseDetailsCard({ course, setConfirmationModal, handleBuyCourse }) {
               }
             >
               {user && course?.studentsEnrolled.includes(user?._id)
-                ? "Go To Course"
-                : "Buy Now"}
+                ? "Về khóa học"
+                : "Mua ngay"}
             </button>
             {(!user || !course?.studentsEnrolled.includes(user?._id)) && (
               <button onClick={handleAddToCart} className="blackButton outline-none">
-                Add to Cart
+                Thêm vào giỏ hàng
               </button>
             )}
           </div>
 
           <p className="pb-3 pt-6 text-center text-sm text-richblack-25">
-            30-Day Money-Back Guarantee
+            Hoàn tiền trong 30 ngày
           </p>
 
           <div className={``}>

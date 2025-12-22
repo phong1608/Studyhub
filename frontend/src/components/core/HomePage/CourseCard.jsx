@@ -36,7 +36,7 @@ const CourseCard = ({ cardData, currentCard, setCurrentCard }) => {
         {/* Flow Chart */}
         <div className="flex items-center gap-2 text-[16px]">
           <ImTree />
-          <p>{cardData?.lessionNumber} Lesson</p>
+          <p>{cardData?.lessionNumber} Bài học</p>
         </div>
       </div>
     </div>

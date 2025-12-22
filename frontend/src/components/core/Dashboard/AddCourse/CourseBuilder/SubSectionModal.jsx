@@ -125,7 +125,7 @@ export default function SubSectionModal({ modalData, setModalData, add = false, 
         {/* Modal Header */}
         <div className="flex items-center justify-between rounded-t-lg bg-richblack-700 p-5">
           <p className="text-xl font-semibold text-richblack-5">
-            {view && "Viewing"} {add && "Adding"} {edit && "Editing"} Lecture
+            {view && "Xem"} {add && "Thêm"} {edit && "Chỉnh sửa"} Bài học
           </p>
           <button onClick={() => (!loading ? setModalData(null) : {})}>
             <RxCross2 className="text-2xl text-richblack-5" />
@@ -189,7 +189,7 @@ export default function SubSectionModal({ modalData, setModalData, add = false, 
             <div className="flex justify-end">
               <IconBtn
                 disabled={loading}
-                text={loading ? "Loading.." : edit ? "Save Changes" : "Save"}
+                text={loading ? "Loading.." : edit ? "Lưu thay đổi" : "Lưu"}
               />
             </div>
           )}

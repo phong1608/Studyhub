@@ -8,18 +8,18 @@ import { ImGithub } from "react-icons/im";
 import StudyhubLogo from "../../assets/Logo/Logo-Small-Light.png";
 
 // footer data
-const BottomFooter = ["Privacy Policy", "Cookie Policy", "Terms"];
+const BottomFooter = ["Chính sách bảo mật", "Chính sách cookie", "Điều khoản"];
 const Resources = [
-  "Articles",
+  "Bài viết",
   "Blog",
-  "Chart Sheet",
-  "Code challenges",
-  "Docs",
-  "Projects",
+  "Bảng thống kê",
+  "Coding challenges",
+  "Tài liệu",
+  "Dự án",
   "Videos",
   "Workspaces",
 ];
-const Plans = ["Paid memberships", "For students", "Business solutions"];
+const Plans = ["Thành viên trả phí", "Sinh viên", "Doanh nghiệp"];
 const Community = ["Forums", "Chapters", "Events"];
 
 
@@ -34,7 +34,7 @@ const Footer = () => {
           <div className="lg:w-[50%] flex flex-wrap flex-row justify-between lg:border-r lg:border-richblack-700 pl-3 lg:pr-5 gap-3">
             <div className="w-[30%] flex flex-col gap-3 lg:w-[30%] mb-7 lg:pl-0">
               <img src={StudyhubLogo} height={42} width={42} alt="" className="object-contain" />
-              <h1 className="text-richblack-50 font-semibold text-[16px]">Company</h1>
+              <h1 className="text-richblack-50 font-semibold text-[16px]">Công ty</h1>
               <div className="flex flex-col gap-2">
                 {["About", "Careers", "Affiliates"].map((ele, i) => {
                   return (
@@ -58,7 +58,7 @@ const Footer = () => {
             </div>
 
             <div className="w-[48%] lg:w-[30%] mb-7 lg:pl-0">
-              <h1 className="text-richblack-50 font-semibold text-[16px]">Resources</h1>
+              <h1 className="text-richblack-50 font-semibold text-[16px]">Tài nguyên</h1>
 
               <div className="flex flex-col gap-2 mt-2">
                 {Resources.map((ele, index) => {
@@ -76,16 +76,16 @@ const Footer = () => {
               </div>
 
               <h1 className="text-richblack-50 font-semibold text-[16px] mt-7">
-                Support
+                Hỗ trợ
               </h1>
               <div className="text-[14px] cursor-pointer hover:text-richblack-50 transition-all duration-200 mt-2">
-                <Link to={"/help-center"}>Help Center</Link>
+                <Link to={"/help-center"}>Trung tâm trợ giúp</Link>
               </div>
             </div>
 
             <div className="w-[48%] lg:w-[30%] mb-7 lg:pl-0">
               <h1 className="text-richblack-50 font-semibold text-[16px]">
-                Plans
+                Kế hoạch
               </h1>
 
               <div className="flex flex-col gap-2 mt-2">
@@ -103,7 +103,7 @@ const Footer = () => {
                 })}
               </div>
               <h1 className="text-richblack-50 font-semibold text-[16px] mt-7">
-                Community
+                Cộng đồng
               </h1>
 
               <div className="flex flex-col gap-2 mt-2">
@@ -181,7 +181,7 @@ const Footer = () => {
                 HV Phong
               </Link>
             </div>
-            <span> © 2025 Learnhub</span>
+            <span> © 2025 Studyhub</span>
           </div>
 
           <div className="flex items-center">

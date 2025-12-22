@@ -80,7 +80,7 @@ export default function RequirementsField({ name, label, register, setValue, err
 
       {errors[name] && (
         <span className="ml-2 text-xs tracking-wide text-pink-200">
-          {label} is required
+          {label} là bắt buộc
         </span>
       )}
     </div>

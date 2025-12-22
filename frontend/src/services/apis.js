@@ -1,4 +1,4 @@
-const BASE_URL = window.__ENV__?.VITE_API_URL || '';
+const BASE_URL = '/api/v1';
 
 // AUTH ENDPOINTS
 export const endpoints = {

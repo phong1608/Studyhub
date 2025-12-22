@@ -51,7 +51,7 @@ function UpdatePassword() {
           </h1>
 
           <p className="my-4 text-[1.125rem] leading-[1.625rem] text-richblack-100">
-            Almost done. Enter your new password and you're all set.
+            Sắp hoàn thành. Nhập mật khẩu mới và bạn sẽ hoàn tất.
           </p>
 
           <form onSubmit={handleOnSubmit}>
@@ -85,7 +85,7 @@ function UpdatePassword() {
 
             <label className="relative mt-3 block">
               <p className="mb-1 text-[0.875rem] leading-[1.375rem] text-richblack-5">
-                Confirm New Password <sup className="text-pink-200">*</sup>
+                Xác nhận mật khẩu mới <sup className="text-pink-200">*</sup>
               </p>
               <input
                 required
@@ -115,14 +115,14 @@ function UpdatePassword() {
               type="submit"
               className="mt-6 w-full rounded-[8px] bg-yellow-50 py-[12px] px-[12px] font-medium text-richblack-900"
             >
-              Reset Password
+              Đặt lại mật khẩu
             </button>
           </form>
 
           <div className="mt-6 flex items-center justify-between">
             <Link to="/login">
               <p className="flex items-center gap-x-2 text-richblack-5">
-                <BiArrowBack /> Back To Login
+                <BiArrowBack /> Quay lại đăng nhập
               </p>
             </Link>
           </div>

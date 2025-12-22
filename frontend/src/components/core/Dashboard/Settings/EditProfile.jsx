@@ -29,46 +29,46 @@ export default function EditProfile() {
         {/* Profile Information */}
         <div className="my-10 flex flex-col gap-y-6 rounded-md border-[1px] border-richblack-700 bg-richblack-800 p-8 px-6 sm:px-12">
           <h2 className="text-lg font-semibold text-richblack-5">
-            Profile Information
+            Thông tin cá nhân
           </h2>
 
           <div className="flex flex-col gap-5 lg:flex-row">
             <div className="flex flex-col gap-2 lg:w-[48%]">
               <label htmlFor="firstName" className="lable-style">
-                First Name
+                Tên
               </label>
               <input
                 type="text"
                 name="firstName"
                 id="firstName"
-                placeholder="Enter first name"
+                placeholder="Nhập tên"
                 className="form-style"
                 {...register("firstName", { required: true })}
                 defaultValue={user?.firstName}
               />
               {errors.firstName && (
                 <span className="-mt-1 text-[12px] text-yellow-100">
-                  Please enter your first name.
+                  Vui lòng nhập tên của bạn.
                 </span>
               )}
             </div>
 
             <div className="flex flex-col gap-2 lg:w-[48%]">
               <label htmlFor="lastName" className="lable-style">
-                Last Name
+                Họ
               </label>
               <input
                 type="text"
                 name="lastName"
                 id="lastName"
-                placeholder="Enter first name"
+                placeholder="Nhập họ"
                 className="form-style"
                 {...register("lastName", { required: true })}
                 defaultValue={user?.lastName}
               />
               {errors.lastName && (
                 <span className="-mt-1 text-[12px] text-yellow-100">
-                  Please enter your last name.
+                  Vui lòng nhập họ của bạn.
                 </span>
               )}
             </div>
@@ -77,7 +77,7 @@ export default function EditProfile() {
           <div className="flex flex-col gap-5 lg:flex-row">
             <div className="flex flex-col gap-2 lg:w-[48%]">
               <label htmlFor="dateOfBirth" className="lable-style">
-                Date of Birth
+                Ngày sinh
               </label>
               <input
                 type="date"
@@ -87,11 +87,11 @@ export default function EditProfile() {
                 {...register("dateOfBirth", {
                   required: {
                     value: true,
-                    message: "Please enter your Date of Birth.",
+                    message: "Vui lòng nhập ngày sinh của bạn.",
                   },
                   max: {
                     value: new Date().toISOString().split("T")[0],
-                    message: "Date of Birth cannot be in the future.",
+                    message: "Ngày sinh không thể là ngày tương lai.",
                   },
                 })}
                 defaultValue={user?.additionalDetails?.dateOfBirth}
@@ -125,7 +125,7 @@ export default function EditProfile() {
               </select>
               {errors.gender && (
                 <span className="-mt-1 text-[12px] text-yellow-100">
-                  Please enter your Date of Birth.
+                  Vui lòng nhập giới tính của bạn.
                 </span>
               )}
             </div>
@@ -134,7 +134,7 @@ export default function EditProfile() {
           <div className="flex flex-col gap-5 lg:flex-row">
             <div className="flex flex-col gap-2 lg:w-[48%]">
               <label htmlFor="contactNumber" className="lable-style">
-                Contact Number
+                Số điện thoại
               </label>
               <input
                 type="tel"
@@ -145,10 +145,10 @@ export default function EditProfile() {
                 {...register("contactNumber", {
                   required: {
                     value: true,
-                    message: "Please enter your Contact Number.",
+                    message: "Vui lòng nhập số điện thoại của bạn.",
                   },
-                  maxLength: { value: 12, message: "Invalid Contact Number" },
-                  minLength: { value: 10, message: "Invalid Contact Number" },
+                  maxLength: { value: 12, message: "Số điện thoại không hợp lệ" },
+                  minLength: { value: 10, message: "Số điện thoại không hợp lệ" },
                 })}
                 defaultValue={user?.additionalDetails?.contactNumber}
               />
@@ -161,20 +161,20 @@ export default function EditProfile() {
 
             <div className="flex flex-col gap-2 lg:w-[48%]">
               <label htmlFor="about" className="lable-style">
-                About
+                Mô tả bản thân
               </label>
               <input
                 type="text"
                 name="about"
                 id="about"
-                placeholder="Enter Bio Details"
+                placeholder="Nhập mô tả bản thân"
                 className="form-style"
                 {...register("about", { required: true })}
                 defaultValue={user?.additionalDetails?.about}
               />
               {errors.about && (
                 <span className="-mt-1 text-[12px] text-yellow-100">
-                  Please enter your About.
+                  Vui lòng nhập mô tả bản thân.
                 </span>
               )}
             </div>
@@ -186,7 +186,7 @@ export default function EditProfile() {
             onClick={() => { navigate("/dashboard/my-profile") }}
             className="cursor-pointer rounded-md bg-richblack-700 py-2 px-5 font-semibold text-richblack-50"
           >
-            Cancel
+            Hủy
           </button>
           <IconBtn type="submit" text="Save" />
         </div>

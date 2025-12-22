@@ -67,7 +67,7 @@ const Home = () => {
 
     // get courses data
     const [CatalogPageData, setCatalogPageData] = useState(null);
-    const categoryID = "6506c9dff191d7ffdb4a3fe2" // hard coded
+    const categoryID = "6948143b67b8104ea78de66c" // hard coded
     const dispatch = useDispatch();
 
     useEffect(() => {
@@ -122,8 +122,8 @@ const Home = () => {
                         viewport={{ once: false, amount: 0.1 }}
                         className='text-center text-3xl lg:text-4xl font-semibold mt-7  '
                     >
-                        Nâng cao kỹ năng của bạn với
-                        <HighlightText text={"Coding Skills"} />
+                        Nâng cao kỹ năng 
+                        <HighlightText text={"Lập trình "} />của bạn
                     </motion.div>
 
                     <motion.div
@@ -148,8 +148,7 @@ const Home = () => {
                             position={"lg:flex-row"}
                             heading={
                                 <div className='text-3xl lg:text-4xl font-semibold'>
-                                    Mở khóa kỹ năng của bạn 
-                                    <HighlightText text={"coding potential "} />
+                                    Mở khóa kỹ năng mới của bạn 
                                     với những khóa học của chúng tôi
                                 </div>
                             }
@@ -185,7 +184,7 @@ const Home = () => {
                             heading={
                                 <div className="w-[100%] text-3xl lg:text-4xl font-semibold lg:w-[50%]">
                                     Bắt đầu
-                                    <HighlightText text={"coding in seconds"} />
+                                    <HighlightText text={"lập trình với dự án thực tế"} />
                                 </div>
                             }
                             subheading={

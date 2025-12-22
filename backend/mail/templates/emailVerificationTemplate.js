@@ -6,7 +6,7 @@ const otpTemplate = (otp, name) => {
 	
 	<head>
 		<meta charset="UTF-8">
-		<title>OTP Verification Email</title>
+		<title>Xác nhận OTP</title>
 		<style>
 			body {
 				background-color: #ffffff;
@@ -69,18 +69,17 @@ const otpTemplate = (otp, name) => {
 	<body>
 		<div class="container">
 			<a href=""><img class="logo"
-					src="https://i.ibb.co/7Xyj3PC/logo.png" alt="StudyNotion Logo"></a>
-			<div class="message">OTP Verification Email</div>
+					src="https://i.ibb.co/7Xyj3PC/logo.png" alt="StudyHub Logo"></a>
+			<div class="message">Xác nhận OTP</div>
 			<div class="body">
 				<p>Dear ${name}</p>
-				<p>Thank you for registering with StudyNotion. To complete your registration, please use the following OTP
-					(One-Time Password) to verify your account:</p>
+				<p>Cảm ơn bạn đã đăng ký với StudyHub. Để hoàn tất việc đăng ký, vui lòng sử dụng OTP (Mã xác nhận một lần) sau để xác minh tài khoản của bạn:</p>
 				<h2 class="highlight">${otp}</h2>
-				<p>This OTP is valid for 3 minutes. If you did not request this verification, please disregard this email.
-				Once your account is verified, you will have access to our platform and its features.</p>
+				<p>Mã OTP này có hiệu lực trong 3 phút. Nếu bạn không yêu cầu xác minh này, vui lòng bỏ qua email này.
+				Một khi tài khoản của bạn được xác minh, bạn sẽ có quyền truy cập vào nền tảng và các tính năng của chúng tôi.</p>
 			</div>
-			<div class="support">If you have any questions or need assistance, please feel free to reach out to us at <a
-					href="mailto:gadeaniruddha2@gmail.com">gadeaniruddha2@gmail.com</a>. We are here to help!</div>
+			<div class="support">Nếu bạn có bất kỳ câu hỏi nào hoặc cần trợ giúp, vui lòng liên hệ với chúng tôi tại <a
+					href="mailto:hoangvanphong579@gmail.com">hoangvanphong579@gmail.com</a>. Chúng tôi ở đây để hỗ trợ!</div>
 		</div>
 	</body>
 	

@@ -52,7 +52,7 @@ const ContactUsForm = () => {
       <div className="flex flex-col gap-5 lg:flex-row">
         <div className="flex flex-col gap-2 lg:w-[48%]">
           <label htmlFor="firstname" className="lable-style">
-            First Name
+            Tên 
           </label>
           <input
             type="text"
@@ -86,7 +86,7 @@ const ContactUsForm = () => {
 
       <div className="flex flex-col gap-2">
         <label htmlFor="email" className="lable-style">
-          Email Address
+          Email 
         </label>
         <input
           type="email"
@@ -98,7 +98,7 @@ const ContactUsForm = () => {
         />
         {errors.email && (
           <span className="-mt-1 text-[12px] text-yellow-100">
-            Please enter your Email address.
+            Vui lòng nhập email của bạn.
           </span>
         )}
       </div>
@@ -168,7 +168,7 @@ const ContactUsForm = () => {
         />
         {errors.message && (
           <span className="-mt-1 text-[12px] text-yellow-100">
-            Please enter your Message.
+            Vui lòng nhập tin nhắn của bạn.
           </span>
         )}
       </div>

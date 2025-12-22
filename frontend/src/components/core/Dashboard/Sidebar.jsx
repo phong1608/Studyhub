@@ -94,10 +94,10 @@ export default function Sidebar() {
             <button
               onClick={() =>
                 setConfirmationModal({
-                  text1: "Are you sure ?",
-                  text2: "You will be logged out of your account.",
-                  btn1Text: "Logout",
-                  btn2Text: "Cancel",
+                  text1: "Bạn có chắn không",
+                  text2: "Bạn sẽ đăng xuất khỏi tài khoản của bạn.",
+                  btn1Text: "Đăng xuất",
+                  btn2Text: "Hủy",
                   btn1Handler: () => dispatch(logout(navigate)),
                   btn2Handler: () => setConfirmationModal(null),
                 })
@@ -106,7 +106,7 @@ export default function Sidebar() {
             >
               <div className="flex items-center gap-x-2 px-8 py-2 text-sm font-medium text-richblack-300 hover:bg-richblack-700 relative">
                 <VscSignOut className="text-lg" />
-                <span>Logout</span>
+                <span>Đăng xuất</span>
               </div>
             </button>
 

@@ -4,7 +4,7 @@ exports.passwordUpdated = (email, name) => {
     
     <head>
         <meta charset="UTF-8">
-        <title>Password Update Confirmation</title>
+        <title>Cập nhật mật khẩu</title>
         <style>
             body {
                 background-color: #ffffff;
@@ -56,17 +56,16 @@ exports.passwordUpdated = (email, name) => {
     <body>
         <div class="container">
             <a href="https://studynotion-edtech-project.vercel.app"><img class="logo"
-                    src="https://i.ibb.co/7Xyj3PC/logo.png" alt="StudyNotion Logo"></a>
-            <div class="message">Password Update Confirmation</div>
+                    src="https://i.ibb.co/7Xyj3PC/logo.png" alt="StudyHub Logo"></a>
+            <div class="message">Cập nhật mật khẩu</div>
             <div class="body">
                 <p>Hey ${name},</p>
-                <p>Your password has been successfully updated for the email <span class="highlight">${email}</span>.
+                <p>Mật khẩu của bạn đã được cập nhật thành công cho email <span class="highlight">${email}</span>.
                 </p>
-                <p>If you did not request this password change, please contact us immediately to secure your account.</p>
+                <p>Nếu bạn không yêu cầu thay đổi mật khẩu này, vui lòng liên hệ với chúng tôi ngay lập tức để bảo vệ tài khoản của bạn.</p>
             </div>
-            <div class="support">If you have any questions or need further assistance, please feel free to reach out to us
-                at
-                <a href="mailto:info@studynotion.com">info@studynotion.com</a>. We are here to help!
+            <div class="support">Nếu bạn có bất kỳ câu hỏi nào hoặc cần trợ giúp, vui lòng liên hệ với chúng tôi tại <a
+                    href="mailto:hoangvanphong579@gmail.com">hoangvanphong579@gmail.com</a>. Chúng tôi ở đây để hỗ trợ!
             </div>
         </div>
     </body>

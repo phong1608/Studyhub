@@ -22,6 +22,7 @@ const {
     createCategory,
     showAllCategories,
     getCategoryPageDetails,
+    addMockCategories
 } = require('../controllers/category');
 
 
@@ -101,10 +102,10 @@ router.post("/updateCourseProgress", auth, isStudent, updateCourseProgress)
 // ********************************************************************************************************
 // Category can Only be Created by Admin
 
-router.post('/createCategory', auth, isAdmin, createCategory);
+router.post('/createCategory', auth, createCategory);
 router.get('/showAllCategories', showAllCategories);
 router.post("/getCategoryPageDetails", getCategoryPageDetails)
-
+router.get("/addMockCategories", addMockCategories)
 
 
 

@@ -5,9 +5,9 @@ import ContactUsForm from '../ContactPage/ContactUsForm';
 const ContactFormSection = () => {
   return (
     <div className="mx-auto">
-      <h1 className="text-center text-4xl font-semibold">Get in Touch</h1>
+      <h1 className="text-center text-4xl font-semibold">Liên hệ với chúng tôi</h1>
       <p className="text-center text-richblack-300 mt-3">
-        We&apos;d love to here for you, Please fill out this form.
+        Chúng tôi rất muốn nghe từ bạn! 
       </p>
       
       <div className="mt-12 mx-auto">

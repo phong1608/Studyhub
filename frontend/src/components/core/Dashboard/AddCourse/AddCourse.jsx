@@ -24,7 +24,7 @@ export default function AddCourse() {
 
       {/* Course Upload Tips */}
       <div className="sticky top-10 hidden lg:block max-w-[400px] flex-1 rounded-md border-[1px] border-richblack-700 bg-richblack-800 p-6 ">
-        <p className="mb-8 text-lg text-richblack-5">⚡ Course Upload Tips</p>
+        <p className="mb-8 text-lg text-richblack-5">⚡ Mẹo tạo khóa học</p>
 
         <ul className="ml-5 list-item list-disc space-y-4 text-xs text-richblack-5">
           <li>Thêm giá khóa học hoặc làm khóa học miễn phí</li>

@@ -1,10 +1,10 @@
 import React from "react";
 
 const Stats = [
-  { count: "5K", label: "Active Students" },
-  { count: "10+", label: "Mentors" },
-  { count: "200+", label: "Courses" },
-  { count: "50+", label: "Awards" },
+  { count: "5K", label: "Học viên" },
+  { count: "10+", label: "Giảng viên" },
+  { count: "200+", label: "Khóa học" },
+  { count: "50+", label: "Giải thưởng" },
 ];
 
 const StatsComponenet = () => {

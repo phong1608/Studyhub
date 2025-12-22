@@ -156,7 +156,7 @@ function CourseDetails() {
   // Add to cart Course handler
   const handleAddToCart = () => {
     if (user && user?.accountType === ACCOUNT_TYPE.INSTRUCTOR) {
-      toast.error("You are an Instructor. You can't buy a course.")
+      toast.error("Bạn là giảng viên. Bạn không thể mua khóa học.")
       return
     }
     if (token) {
@@ -164,8 +164,8 @@ function CourseDetails() {
       return
     }
     setConfirmationModal({
-      text1: "You are not logged in!",
-      text2: "Please login to add To Cart",
+      text1: "Bạn chưa đăng nhập",
+      text2: "Đăng nhập để thêm khóa học vào giỏ hàng",
       btn1Text: "Login",
       btn2Text: "Cancel",
       btn1Handler: () => navigate("/login"),
@@ -204,16 +204,16 @@ function CourseDetails() {
               <div className="text-md flex flex-wrap items-center gap-2">
                 <span className="text-yellow-25">{avgReviewCount}</span>
                 <RatingStars Review_Count={avgReviewCount} Star_Size={24} />
-                <span>{`(${ratingAndReviews.length} reviews)`}</span>
-                <span>{`${studentsEnrolled.length} students enrolled`}</span>
+                <span>{`(${ratingAndReviews.length} đánh giá)`}</span>
+                <span>{`${studentsEnrolled.length} học viên đã đăng ký`}</span>
               </div>
-              <p className="capitalize "> Created By <span className="font-semibold underline">{instructor.firstName} {instructor.lastName}</span></p>
+              <p className="capitalize "> Tạo bởi <span className="font-semibold underline">{instructor.firstName} {instructor.lastName}</span></p>
               <div className="flex flex-wrap gap-5 text-lg">
                 <p className="flex items-center gap-2">
                   {" "}
-                  <BiInfoCircle /> Created at {formatDate(createdAt)}
+                  <BiInfoCircle /> Tạo vào ngày {formatDate(createdAt)}
                 </p>
-                <p className="flex items-center gap-2">{" "} <HiOutlineGlobeAlt /> English</p>
+                <p className="flex items-center gap-2">{" "} <HiOutlineGlobeAlt /> Tiếng việt</p>
               </div>
             </div>
 
@@ -255,7 +255,7 @@ function CourseDetails() {
 
           {/* Tags */}
           <div className="flex flex-col lg:flex-row gap-4">
-            <p className="text-xl font-bold">Tags</p>
+            <p className="text-xl font-bold">Danh mục</p>
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
               {
                 tag && tag.map((item, ind) => (

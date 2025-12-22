@@ -25,13 +25,13 @@ export default function DeleteAccount() {
         </div>
 
         <div className="flex flex-col ">
-          <h2 className="text-lg font-semibold text-richblack-5 "> Delete Account</h2>
+          <h2 className="text-lg font-semibold text-richblack-5 "> Xóa tài khoản</h2>
 
           <div className="sm:w-3/5 text-pink-25 flex flex-col gap-3 mt-1">
-            <p>Would you like to delete account ?</p>
+            <p>Bạn có muốn xóa tài khoản không?</p>
             <p>
-              This account may contain Paid Courses. Deleting your account is
-              permanent and will remove all the contain associated with it.
+              Tài khoản này có thể chứa khóa học trả phí. Việc xóa tài khoản là
+              vĩnh viễn và sẽ xóa tất cả nội dung liên quan đến nó.
             </p>
           </div>
 
@@ -58,7 +58,7 @@ export default function DeleteAccount() {
                 })
               }
             >
-              I want to delete my account.
+              Tôi muốn xóa tài khoản của tôi.
             </button>
           </div>
 
