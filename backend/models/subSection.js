@@ -12,6 +12,9 @@ const subSectionSchema = new mongoose.Schema({
     },
     videoUrl: {
         type: String
+    },
+    videoKey: {
+        type: String
     }
 
 });

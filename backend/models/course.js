@@ -33,6 +33,9 @@ const courseSchema = new mongoose.Schema({
     thumbnail: {
         type: String
     },
+    thumbnailKey: {
+        type: String
+    },
     category: {
         type: mongoose.Schema.Types.ObjectId,
         ref: 'Category'

@@ -1,6 +1,6 @@
 const Section = require('../models/section');
 const SubSection = require('../models/subSection');
-const { uploadImageToCloudinary } = require('../utils/imageUploader');
+const { uploadFileToS3, PREFIXES } = require('../utils/fileUploader');
 
 
 
@@ -22,12 +22,12 @@ exports.createSubSection = async (req, res) => {
             })
         }
 
-        // upload video to cloudinary
-        const videoFileDetails = await uploadImageToCloudinary(videoFile, process.env.FOLDER_NAME);
+        // upload video to S3
+        const videoFileDetails = await uploadFileToS3(videoFile, PREFIXES.video);
 
         // create entry in DB
         const SubSectionDetails = await SubSection.create(
-            { title, timeDuration: videoFileDetails.duration, description, videoUrl: videoFileDetails.secure_url })
+            { title, timeDuration: '0', description, videoUrl: videoFileDetails.url, videoKey: videoFileDetails.key })
 
         // link subsection id to section
         // Update the corresponding section with the newly created sub-section
@@ -89,12 +89,14 @@ exports.updateSubSection = async (req, res) => {
             subSection.description = description;
         }
 
-        // upload video to cloudinary
+        // upload video to S3
         if (req.files && req.files.videoFile !== undefined) {
             const video = req.files.videoFile;
-            const uploadDetails = await uploadImageToCloudinary(video, process.env.FOLDER_NAME);
-            subSection.videoUrl = uploadDetails.secure_url;
-            subSection.timeDuration = uploadDetails.duration;
+            await deleteFileFromS3(subSection.videoKey);
+            const uploadDetails = await uploadFileToS3(video, PREFIXES.video);
+            subSection.videoUrl = uploadDetails.url;
+            subSection.videoKey = uploadDetails.key;
+            subSection.timeDuration = '0';
         }
 
         // save data to DB
