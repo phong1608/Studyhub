@@ -49,6 +49,9 @@ const userSchema = new mongoose.Schema(
             type: String,
             required: true
         },
+        imageKey: {
+            type: String
+        },
         token: {
             type: String
         },

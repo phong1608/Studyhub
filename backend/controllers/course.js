@@ -5,7 +5,7 @@ const Section = require('../models/section')
 const SubSection = require('../models/subSection')
 const CourseProgress = require('../models/courseProgress')
 
-const { uploadImageToCloudinary, deleteResourceFromCloudinary } = require('../utils/imageUploader');
+const { uploadFileToS3, deleteFileFromS3, PREFIXES } = require('../utils/fileUploader');
 const { convertSecondsToDuration } = require("../utils/secToDuration")
 
 
@@ -54,13 +54,13 @@ exports.createCourse = async (req, res) => {
         }
 
 
-        // upload thumbnail to cloudinary
-        const thumbnailDetails = await uploadImageToCloudinary(thumbnail, process.env.FOLDER_NAME);
+        // upload thumbnail to S3
+        const thumbnailDetails = await uploadFileToS3(thumbnail, PREFIXES.thumbnail);
 
         // create new course - entry in DB
         const newCourse = await Course.create({
             courseName, courseDescription, instructor: instructorId, whatYouWillLearn, price, category: categoryDetails._id,
-            tag, status, instructions, thumbnail: thumbnailDetails.secure_url, createdAt: Date.now(),
+            tag, status, instructions, thumbnail: thumbnailDetails.url, thumbnailKey: thumbnailDetails.key, createdAt: Date.now(),
         });
 
         // add course id to instructor courses list, this is bcoz - it will show all created courses by instructor 
@@ -306,13 +306,11 @@ exports.editCourse = async (req, res) => {
 
         // If Thumbnail Image is found, update it
         if (req.files) {
-            // console.log("thumbnail update")
-            const thumbnail = req.files.thumbnailImage
-            const thumbnailImage = await uploadImageToCloudinary(
-                thumbnail,
-                process.env.FOLDER_NAME
-            )
-            course.thumbnail = thumbnailImage.secure_url
+            const thumbnail = req.files.thumbnailImage;
+            await deleteFileFromS3(course.thumbnailKey);
+            const thumbnailImage = await uploadFileToS3(thumbnail, PREFIXES.thumbnail);
+            course.thumbnail = thumbnailImage.url;
+            course.thumbnailKey = thumbnailImage.key;
         }
 
         // Update only the fields that are present in the request body
@@ -417,8 +415,8 @@ exports.deleteCourse = async (req, res) => {
             })
         }
 
-        // delete course thumbnail From Cloudinary
-        await deleteResourceFromCloudinary(course?.thumbnail);
+        // delete course thumbnail from S3
+        await deleteFileFromS3(course?.thumbnailKey);
 
         // Delete sections and sub-sections
         const courseSections = course.courseContent
@@ -430,7 +428,7 @@ exports.deleteCourse = async (req, res) => {
                 for (const subSectionId of subSections) {
                     const subSection = await SubSection.findById(subSectionId)
                     if (subSection) {
-                        await deleteResourceFromCloudinary(subSection.videoUrl) // delete course videos From Cloudinary
+                        await deleteFileFromS3(subSection.videoKey) // delete course videos from S3
                     }
                     await SubSection.findByIdAndDelete(subSectionId)
                 }

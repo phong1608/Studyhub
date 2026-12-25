@@ -3,7 +3,7 @@ const User = require('../models/user');
 const CourseProgress = require('../models/courseProgress')
 const Course = require('../models/course')
 
-const { uploadImageToCloudinary, deleteResourceFromCloudinary } = require('../utils/imageUploader');
+const { uploadFileToS3, deleteFileFromS3, PREFIXES } = require('../utils/fileUploader');
 const { convertSecondsToDuration } = require('../utils/secToDuration')
 
 
@@ -80,8 +80,8 @@ exports.deleteAccount = async (req, res) => {
             });
         }
 
-        // delete user profile picture From Cloudinary
-        await deleteResourceFromCloudinary(userDetails.image);
+        // delete user profile picture from S3
+        await deleteFileFromS3(userDetails.imageKey);
 
         // if any student delete their account && enrollded in any course then ,
         // student entrolled in particular course sholud be decreae by one
@@ -161,15 +161,14 @@ exports.updateUserProfileImage = async (req, res) => {
         // validation
         // console.log('profileImage = ', profileImage)
 
-        // upload imga eto cloudinary
-        const image = await uploadImageToCloudinary(profileImage,
-            process.env.FOLDER_NAME, 1000, 1000);
-
-        // console.log('image url - ', image);
+        // upload image to S3
+        const user = await User.findById(userId);
+        await deleteFileFromS3(user?.imageKey);
+        const image = await uploadFileToS3(profileImage, PREFIXES.profileImage);
 
         // update in DB 
         const updatedUserDetails = await User.findByIdAndUpdate(userId,
-            { image: image.secure_url },
+            { image: image.url, imageKey: image.key },
             { new: true }
         )
             .populate({

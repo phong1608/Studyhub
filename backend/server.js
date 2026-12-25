@@ -8,9 +8,9 @@ const cookieParser = require('cookie-parser');
 const cors = require('cors');
 require('dotenv').config();
 
-// connection to DB and cloudinary
+// connection to DB and S3
 const { connectDB } = require('./config/database');
-const { cloudinaryConnect } = require('./config/cloudinary');
+const { connectS3 } = require('./config/s3');
 
 // routes
 const userRoutes = require('./routes/user');
@@ -43,7 +43,7 @@ app.listen(PORT, () => {
     
 // connections
 connectDB();
-cloudinaryConnect();
+connectS3();
 
 // mount route
 app.use('/api/v1/auth', userRoutes);
