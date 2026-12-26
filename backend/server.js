@@ -56,8 +56,11 @@ const loadSecrets = require('./loadSecrets');
     app.use('/api/v1/course', courseRoutes);
 
 
-    // Default Route
-    app.get('/', (req, res) => {
-        res.send(`<div>This is Default Route<p>Everything is OK</p></div>`);
-    })
-})();
+// Default Route
+app.get('/health', (req, res) => {
+    // console.log('Your server is up and running..!');
+    res.send(`<div>
+    This is Default Route  
+    <p>Everything is OK</p>
+    </div>`);
+})
